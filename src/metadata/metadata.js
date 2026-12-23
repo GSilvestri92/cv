@@ -44,7 +44,7 @@ Processing Tech Lead on a campaign automation project for a large telco and medi
       contents: `
 Supported the Tech Lead on the same campaign automation project.
 
-* From December 2023 and into my next role (about 1.5 years), helped move the campaign systems from a legacy data warehouse, whose field definitions were built on the old CRM, to BigQuery.
+* From December 2023 and into my next role, helped move the campaign systems from a legacy data warehouse, whose field definitions were built on the old CRM, to BigQuery.
 * Supported the migration and reconciliation of over 2,000 fields, developed their data model on BigQuery, and helped replace the old CRM's ingestion flows with those of the new CRM.
 * Reworked the Python scripts behind Jenkins table deployments to read only the configuration each deploy needs, not whole monolithic files. This nearly eliminated conflicts and regressions and allowed parallel deploys from the same config file.
 `
