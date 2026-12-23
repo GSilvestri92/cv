@@ -24,6 +24,7 @@ h1, h2, h3, h4 {
 
     body {
         font-size: 0.7rem;
+        line-height: 1.38;
     }
 
     a {
@@ -100,14 +101,36 @@ h1, h2, h3, h4 {
 }
 
 @media print {
-    .col-print-1 {
-        flex: 0 0 8.333333%;
-        max-width: 8.333333%;
+    .col-print-2 {
+        flex: 0 0 16.666667%;
+        max-width: 16.666667%;
     }
 
-    .col-print-6 {
-        flex: 0 0 50%;
-        max-width: 50%;
+    .col-print-5 {
+        flex: 0 0 41.666667%;
+        max-width: 41.666667%;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .page h2.mb-4 {
+        font-size: 1rem;
+        margin-bottom: 0.3rem !important;
+    }
+
+    .page h3.fs-4 {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.1rem;
+    }
+
+    p, ul {
+        margin-bottom: 0.3rem;
+    }
+
+    .list-group-item {
+        padding: 0.2rem 0;
     }
 
     .border-print-0 {
@@ -119,7 +142,7 @@ h1, h2, h3, h4 {
     }
 
     .mb-print-1 {
-        margin-bottom: 1rem !important;
+        margin-bottom: 0.6rem !important;
     }
 }
 
@@ -132,29 +155,4 @@ h1, h2, h3, h4 {
 @page {
     size: auto;
     margin: 10mm;
-}
-
-.skills {
-    position: relative;
-    display: inline-block;
-    font-size: 1.2rem;
-}
-
-.skills::after {
-    display: block;
-    content: '•••••';
-    color: var(--light-color);
-}
-
-.skills-bar {
-    position: absolute;
-    left: 0;
-    top: 0;
-    overflow: hidden;
-}
-
-.skills-bar::after {
-    display: block;
-    content: '•••••';
-    color: var(--bs-primary);
 }
