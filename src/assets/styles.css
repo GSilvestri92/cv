@@ -24,7 +24,7 @@ h1, h2, h3, h4 {
 
     body {
         font-size: 0.7rem;
-        line-height: 1.38;
+        line-height: 1.35;
     }
 
     a {
@@ -113,6 +113,23 @@ h1, h2, h3, h4 {
 
     h1 {
         font-size: 1.5rem;
+    }
+
+    /* Date on the title line. Grid, not absolute positioning: it keeps the PDF text in reading order. */
+    .row.d-block {
+        display: grid !important;
+        grid-template-columns: 100%;
+        align-items: baseline;
+    }
+
+    .row.d-block > * {
+        grid-area: 1 / 1;
+    }
+
+    .row.d-block > .col-md-2 {
+        justify-self: end;
+        width: auto;
+        padding-top: 0 !important;
     }
 
     .page h2.mb-4 {

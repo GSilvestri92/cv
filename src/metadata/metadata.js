@@ -26,7 +26,7 @@ Data engineer and tech lead who works across the whole life of data: refining re
       title: 'Advanced Data Engineer',
       company: 'NTT DATA',
       period: '03/2024 – 07/2025',
-      skills: ['GCP', 'BigQuery', 'Airflow', 'Python', 'SQL', 'Jenkins'],
+      skills: ['GCP', 'BigQuery', 'Airflow', 'Python', 'SQL'],
       contents: `
 Processing Tech Lead on a campaign automation project for a large telco and media client.
 
@@ -34,16 +34,19 @@ Processing Tech Lead on a campaign automation project for a large telco and medi
 * Designed and implemented scalable data processing pipelines and the data models behind them.
 * Optimized query performance and refactored data models to make them easier to maintain.
 * Helped choose new tools and modernize the data architecture.
-* Improved CI/CD by optimizing the Python scripts used in Jenkins jobs.
 `
     },
     {
       title: 'Data Engineer',
       company: 'NTT DATA',
       period: '09/2022 – 02/2024',
-      skills: ['GCP', 'BigQuery', 'Python', 'SQL'],
+      skills: ['GCP', 'BigQuery', 'Python', 'SQL', 'Jenkins'],
       contents: `
 Supported the Tech Lead on the same campaign automation project.
+
+* From December 2023 and into my next role (about 1.5 years), helped move the campaign systems from a legacy data warehouse, whose field definitions were built on the old CRM, to BigQuery.
+* Supported the migration and reconciliation of over 2,000 fields, developed their data model on BigQuery, and helped replace the old CRM's ingestion flows with those of the new CRM.
+* Reworked the Python scripts behind Jenkins table deployments to read only the configuration each deploy needs, not whole monolithic files. This nearly eliminated conflicts and regressions and allowed parallel deploys from the same config file.
 `
     }
   ],
