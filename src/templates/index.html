@@ -17,7 +17,7 @@
 <div class="container page">
     <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
         <div class="row">
-            <div class="col-print-6 col-12 col-md-4 d-flex justify-content-between flex-column">
+            <div class="col-print-5 col-12 col-md-4 d-flex justify-content-between flex-column">
                 <div>
                     <h1 class="mb-0">{{ name }}</h1>
                     <div class="fs-3">{{ title }}</div>
@@ -34,10 +34,10 @@
                     </p>
                 </div>
             </div>
-            <div class="col-4 col-md-3 col-lg-2 offset-lg-1 d-none d-md-block align-md-self-center text-center">
+            <div class="col-4 col-print-2 col-md-3 col-lg-2 offset-lg-1 d-none d-md-block d-print-block align-md-self-center text-center">
                 <img src="photo.jpg" class="rounded-circle img-fluid" alt="Personal photo">
             </div>
-            <div class="col-print-6 col-12 col-md-5 offset-lg-1 col-lg-4">
+            <div class="col-print-5 col-12 col-md-5 offset-lg-1 col-lg-4">
                 <ul class="list-group list-group-flush">
                     {{#each facts}}
                     <li class="list-group-item d-flex justify-content-between align-items-start">
@@ -51,34 +51,18 @@
     </div>
 
     <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
-        <h3 class="h2 screen mb-4">Skills</h3>
-        <div class="row align-items-center">
-            {{#each skills}}
-            <div class="col-print-1 col-3 col-md-2 col-lg-1 text-right">
-                <small>{{ this.[0] }}</small>
-            </div>
-            <div class="col-print-1 col-3 col-md-2 col-lg-1">
-                <div class="skills">
-                    <div class="skills-bar" style="width: {{ this.[1] }}%"></div>
-                </div>
-            </div>
-            {{/each}}
-        </div>
-    </div>
-
-    <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
-        {{synopsis}}
+        {{{markdown synopsis}}}
     </div>
 
     <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
         <h2 class="mb-4">Professional Experience</h2>
         {{#each positions}}
-        <div class="row d-block d-md-flex{{#unless @last}} mb-5{{/unless}}">
+        <div class="row d-block d-md-flex{{#unless @last}} mb-5 mb-print-1{{/unless}}">
             <div class="col-md-2 pt-1">
                 {{ period }}
             </div>
             <div class="col-md-10">
-                <h3 class="fs-4 fw-normal">{{ title }}</h3>
+                <h3 class="fs-4 fw-normal">{{ title }} · {{ company }}</h3>
 
                 <div>{{{markdown contents }}}</div>
 
@@ -94,22 +78,42 @@
 
     <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
         <h2 class="mb-4">Education</h2>
-        <div>[09/2019 – 07/2022] Master of Science in Artificial Intelligence and Data Engineering (110/110)</div>
+        {{#each education}}
+        <div class="row d-block d-md-flex">
+            <div class="col-md-2 pt-1">{{ period }}</div>
+            <div class="col-md-10">
+                <h3 class="fs-4 fw-normal">{{ title }}</h3>
+                <div>{{ school }}. {{ details }}</div>
+            </div>
+        </div>
+        {{/each}}
     </div>
 
-    <h2 class="mb-4">Certifications</h2>
-
-    {{#each certification}}
-    <div class="mb-4">
-        <h3 class="fs-4 fw-normal">{{ header }}</h3>
-
-        {{{markdown contents }}}
-
-        <div>
-            {{#each skills }}
-            <span class="badge text-body border border-1">{{ this }}</span>
-            {{/each}}
+    <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
+        <h2 class="mb-4">Certifications</h2>
+        {{#each certifications}}
+        <div class="row">
+            <div class="col-3 col-md-2">{{ date }}</div>
+            <div class="col-9 col-md-10">{{ name }} · {{ issuer }}</div>
         </div>
+        {{/each}}
+    </div>
+
+    <div class="border-bottom border-2 border-print-0 border-dark mb-5 pb-5 pb-print-0 mb-print-1">
+        <h2 class="mb-4">Skills</h2>
+        {{#each skills}}
+        <div class="row">
+            <div class="col-4 col-md-2">{{ @key }}</div>
+            <div class="col-8 col-md-10">{{ this }}</div>
+        </div>
+        {{/each}}
+    </div>
+
+    <h2 class="mb-4">Languages</h2>
+    {{#each languages}}
+    <div class="row">
+        <div class="col-4 col-md-2">{{ @key }}</div>
+        <div class="col-8 col-md-10">{{ this }}</div>
     </div>
     {{/each}}
 </div>
